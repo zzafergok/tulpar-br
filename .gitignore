@@ -1,0 +1,12 @@
+target/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.log
+.DS_Store
+coveragereport/
+lcov.info
+*.profraw
+*.profdata
+docs/api/openapi.json

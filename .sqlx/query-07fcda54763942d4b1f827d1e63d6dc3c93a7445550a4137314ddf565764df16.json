@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO idempotency_keys (key, request_hash, status_code, body_json, expires_at)\n            VALUES ($1, $2, $3, $4, NOW() + make_interval(secs => $5::double precision))\n            ON CONFLICT (key) DO NOTHING\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int2",
+        "Text",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "07fcda54763942d4b1f827d1e63d6dc3c93a7445550a4137314ddf565764df16"
+}

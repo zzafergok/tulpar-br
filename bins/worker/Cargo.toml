@@ -1,0 +1,23 @@
+[package]
+name = "tulpar-worker"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "tulpar-worker"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+apalis.workspace = true
+secrecy.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tulpar-application.workspace = true
+tulpar-infrastructure.workspace = true
+tulpar-shared.workspace = true

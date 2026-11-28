@@ -1,0 +1,21 @@
+[app]
+auto_migrate = true
+enable_openapi = true
+expose_metrics = true
+
+[database]
+url = "postgresql://tulpar:tulpar@127.0.0.1:5432/tulpar_br"
+
+[jwt]
+access_secret = "dev_access_secret_replace_with_32_plus_chars"
+refresh_secret = "dev_refresh_secret_replace_with_32_plus_chars"
+
+[s3]
+access_key = "minioadmin"
+secret_key = "minioadmin"
+
+[smtp]
+enabled = false
+
+[otel]
+json_logs = false

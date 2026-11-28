@@ -1,0 +1,21 @@
+[app]
+port = 0
+auto_migrate = true
+enable_openapi = false
+expose_metrics = false
+
+[database]
+url = "postgresql://tulpar:tulpar@127.0.0.1:5432/tulpar_br"
+max_connections = 5
+min_connections = 1
+
+[jwt]
+access_secret = "test_access_secret_replace_with_32_plus_chars"
+refresh_secret = "test_refresh_secret_replace_with_32_plus_chars"
+
+[s3]
+access_key = "minioadmin"
+secret_key = "minioadmin"
+
+[smtp]
+enabled = false

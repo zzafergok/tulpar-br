@@ -1,0 +1,43 @@
+[app]
+name = "tulpar-br"
+host = "0.0.0.0"
+port = 3002
+auto_migrate = false
+enable_openapi = true
+expose_metrics = true
+cors_origins = ["http://localhost:3000", "http://localhost:8081"]
+request_timeout_secs = 30
+body_limit_bytes = 1048576
+
+[database]
+max_connections = 20
+min_connections = 2
+acquire_timeout_secs = 5
+idle_timeout_secs = 300
+statement_timeout_ms = 10000
+
+[redis]
+url = "redis://127.0.0.1:6379"
+max_size = 16
+
+[jwt]
+access_ttl_secs = 900
+refresh_ttl_secs = 2592000
+issuer = "tulpar-br"
+
+[smtp]
+host = "127.0.0.1"
+port = 1025
+from = "no-reply@tulpar.dev"
+enabled = false
+
+[s3]
+endpoint = "http://127.0.0.1:9000"
+region = "us-east-1"
+bucket = "tulpar-br"
+public_base_url = "http://127.0.0.1:9000/tulpar-br"
+
+[otel]
+endpoint = ""
+service_name = "tulpar-br"
+json_logs = false

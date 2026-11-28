@@ -1,0 +1,5 @@
+FROM rust:1-bookworm
+WORKDIR /app
+RUN cargo install cargo-watch sqlx-cli --locked
+COPY . .
+CMD ["cargo", "watch", "-x", "run --bin tulpar-server"]

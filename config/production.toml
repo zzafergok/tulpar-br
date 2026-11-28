@@ -1,0 +1,10 @@
+[app]
+auto_migrate = false
+enable_openapi = false
+expose_metrics = false
+
+[smtp]
+enabled = true
+
+[otel]
+json_logs = true

@@ -1,0 +1,22 @@
+[package]
+name = "tulpar-shared"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+figment.workspace = true
+metrics.workspace = true
+metrics-exporter-prometheus.workspace = true
+opentelemetry.workspace = true
+opentelemetry-otlp.workspace = true
+opentelemetry_sdk.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing-opentelemetry.workspace = true
+tracing-subscriber.workspace = true

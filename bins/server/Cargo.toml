@@ -1,0 +1,26 @@
+[package]
+name = "tulpar-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "tulpar-server"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+secrecy.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tulpar-api.workspace = true
+tulpar-application.workspace = true
+tulpar-infrastructure.workspace = true
+tulpar-shared.workspace = true

@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  SQLX_OFFLINE: "true"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: tulpar
+          POSTGRES_PASSWORD: tulpar
+          POSTGRES_DB: tulpar_br
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U tulpar -d tulpar_br"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest,sqlx-cli,cargo-deny,cargo-machete,cargo-llvm-cov
+
+      - name: Enforce hexagonal crate boundaries
+        run: |
+          if cargo tree -p tulpar-domain -e normal | grep -E 'sqlx|axum|tokio|redis'; then exit 1; fi
+          if cargo tree -p tulpar-application -e normal | grep -E 'sqlx|axum'; then exit 1; fi
+
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo sqlx prepare --workspace --check -- --all-targets
+
+      - name: Run migrations & test suite
+        env:
+          SQLX_OFFLINE: "false"
+          DATABASE_URL: postgresql://tulpar:tulpar@127.0.0.1:5432/tulpar_br
+        run: |
+          cargo sqlx migrate run --source migrations
+          cargo nextest run --workspace
+
+      - run: cargo deny check
+      - run: cargo machete
+      - name: Domain & application coverage gate (>= 80%)
+        env:
+          SQLX_OFFLINE: "false"
+          DATABASE_URL: postgresql://tulpar:tulpar@127.0.0.1:5432/tulpar_br
+        run: cargo llvm-cov nextest -p tulpar-domain -p tulpar-application --fail-under-lines 80

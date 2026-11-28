@@ -1,0 +1,26 @@
+[package]
+name = "tulpar-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "tulpar-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+secrecy.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tulpar-api.workspace = true
+tulpar-application.workspace = true
+tulpar-domain.workspace = true
+tulpar-infrastructure.workspace = true
+tulpar-shared.workspace = true

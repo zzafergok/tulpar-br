@@ -1,0 +1,40 @@
+[package]
+name = "tulpar-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+hex.workspace = true
+metrics-exporter-prometheus.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tower_governor.workspace = true
+tracing.workspace = true
+tulpar-application.workspace = true
+tulpar-domain.workspace = true
+tulpar-shared.workspace = true
+utoipa.workspace = true
+utoipa-scalar.workspace = true
+uuid.workspace = true
+validator.workspace = true
+
+[dev-dependencies]
+sqlx.workspace = true
+testcontainers.workspace = true
+tower.workspace = true
+tulpar-infrastructure.workspace = true
+tulpar-test-utils.workspace = true
